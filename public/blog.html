@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogSpace | All Posts</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet" />
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="nav-logo">✍️ BlogSpace</div>
+    <div class="nav-center">
+      <input type="text" id="searchInput" placeholder="Search posts..." onkeyup="searchPosts()" />
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="navUser"></span>
+      <button class="btn btn-primary btn-sm" id="writeBtn" onclick="window.location.href='dashboard.html'" style="display:none">✍️ Write</button>
+      <button class="btn btn-outline btn-sm" id="dashBtn" onclick="window.location.href='dashboard.html'" style="display:none">📋 My Posts</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" onclick="logout()" style="display:none">Logout</button>
+      <button class="btn btn-outline btn-sm" id="loginBtn" onclick="window.location.href='index.html'">Login</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="blog-hero">
+    <h1>Welcome to <span>BlogSpace</span></h1>
+    <p>Discover stories, ideas, and expertise from writers on any topic.</p>
+  </div>
+
+  <div class="container">
+    <!-- CATEGORY FILTER -->
+    <div class="category-bar">
+      <button class="filter-btn active" onclick="filterCategory('all', event)">All</button>
+      <button class="filter-btn" onclick="filterCategory('General', event)">General</button>
+      <button class="filter-btn" onclick="filterCategory('Technology', event)">Technology</button>
+      <button class="filter-btn" onclick="filterCategory('Tips', event)">Tips</button>
+      <button class="filter-btn" onclick="filterCategory('Lifestyle', event)">Lifestyle</button>
+      <button class="filter-btn" onclick="filterCategory('Education', event)">Education</button>
+    </div>
+
+    <!-- POSTS GRID -->
+    <div class="posts-grid" id="postsGrid">
+      <div class="empty-state"><p>Loading posts...</p></div>
+    </div>
+  </div>
+
+  <script src="js/blog.js"></script>
+</body>
+</html>

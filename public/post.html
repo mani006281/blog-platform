@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogSpace | Post</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet" />
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="nav-logo">✍️ BlogSpace</div>
+    <div class="nav-right">
+      <span class="nav-user" id="navUser"></span>
+      <button class="btn btn-outline btn-sm" onclick="window.location.href='blog.html'">← Back</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" onclick="logout()" style="display:none">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container post-container">
+    <div id="postContent"><div class="empty-state"><p>Loading post...</p></div></div>
+
+    <!-- COMMENTS SECTION -->
+    <div class="comments-section" id="commentsSection">
+      <h3 class="comments-title">💬 Comments</h3>
+
+      <!-- ADD COMMENT -->
+      <div class="add-comment" id="addCommentBox">
+        <textarea id="commentInput" placeholder="Write your comment here..." rows="3"></textarea>
+        <button class="btn btn-primary" onclick="addComment()">Post Comment</button>
+        <p class="auth-msg" id="commentMsg"></p>
+      </div>
+
+      <div id="commentsList"></div>
+    </div>
+  </div>
+
+  <script src="js/post.js"></script>
+</body>
+</html>

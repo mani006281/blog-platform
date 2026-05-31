@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogSpace | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet" />
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="nav-logo">✍️ BlogSpace</div>
+    <div class="nav-right">
+      <span class="nav-user" id="navUser"></span>
+      <button class="btn btn-outline btn-sm" onclick="window.location.href='blog.html'">🌐 All Posts</button>
+      <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat-card"><span class="stat-num" id="totalPosts">0</span><span class="stat-label">My Posts</span></div>
+      <div class="stat-card"><span class="stat-num" id="totalLikes">0</span><span class="stat-label">Total Likes</span></div>
+      <div class="stat-card"><span class="stat-num" id="totalComments">0</span><span class="stat-label">Comments</span></div>
+      <div class="stat-card"><span class="stat-num" id="totalViews">🔥</span><span class="stat-label">Active</span></div>
+    </div>
+
+    <!-- WRITE NEW POST -->
+    <div class="add-task-card" id="writeSection">
+      <h2 id="formTitle">✍️ Write New Post</h2>
+      <div class="task-form">
+        <input type="hidden" id="editPostId" />
+        <div class="form-row">
+          <input type="text" id="postTitle" placeholder="Post Title *" />
+          <select id="postCategory">
+            <option value="General">General</option>
+            <option value="Technology">Technology</option>
+            <option value="Tips">Tips</option>
+            <option value="Lifestyle">Lifestyle</option>
+            <option value="Education">Education</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="postImage" placeholder="Emoji for post (e.g. 🚀)" />
+        </div>
+        <textarea id="postContent" rows="6" placeholder="Write your post content here..."></textarea>
+        <div style="display:flex;gap:1rem">
+          <button class="btn btn-primary" onclick="savePost()">Publish Post 🚀</button>
+          <button class="btn btn-outline" id="cancelEdit" onclick="cancelEdit()" style="display:none">Cancel</button>
+        </div>
+        <p class="auth-msg" id="postMsg"></p>
+      </div>
+    </div>
+
+    <!-- MY POSTS -->
+    <h2 style="margin-bottom:1rem">📋 My Posts</h2>
+    <div class="posts-grid" id="myPostsGrid">
+      <div class="empty-state"><p>No posts yet! Write your first post above.</p></div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
